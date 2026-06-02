@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Bonnes Affaires du Labo – Heckel sans Jeckel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #fff7ed;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --red: #ef4444;
+      --purple: #7c3aed;
+      --purple-dark: #6d28d9;
+      --navy: #1a1a2e;
+      --green: #065f46;
+      --green-bg: #d1fae5;
+      --red-text: #991b1b;
+      --red-bg: #fee2e2;
+      --gold: #f0c040;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(245,158,11,.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(124,58,237,.06) 0%, transparent 50%);
+    }
+
+    /* ── Layout ── */
+    .page-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    /* ── Banner ── */
+    .banner {
+      background: var(--navy);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-radius: 18px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 24px rgba(26,26,46,.18);
+      position: relative;
+      overflow: hidden;
+    }
+    .banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(245,158,11,.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .banner-logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 2.5px solid var(--amber);
+      flex-shrink: 0;
+    }
+    .banner-text {}
+    .banner-title {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 24px;
+      color: var(--gold);
+      line-height: 1.1;
+      letter-spacing: .5px;
+    }
+    .banner-sub {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    /* ── Progress ── */
+    .progress-bar-wrap {
+      background: #e5e7eb;
+      border-radius: 99px;
+      height: 10px;
+      margin-bottom: .7rem;
+      overflow: hidden;
+    }
+    .progress-bar {
+      background: linear-gradient(90deg, var(--amber), var(--red));
+      border-radius: 99px;
+      height: 10px;
+      transition: width .45s cubic-bezier(.4,0,.2,1);
+    }
+    .step-indicator {
+      font-size: 13px;
+      color: #92400e;
+      text-align: center;
+      font-weight: 800;
+      margin-bottom: .9rem;
+      letter-spacing: .3px;
+    }
+
+    /* ── Store card ── */
+    .store-bg {
+      background: #fff;
+      border: 2px solid #fde68a;
+      border-radius: 20px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 16px rgba(245,158,11,.1);
+    }
+
+    /* ── Product card ── */
+    .product-card {
+      background: var(--cream);
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      padding: 1.25rem;
+      position: relative;
+      overflow: hidden;
+      animation: slideIn .3s ease;
+    }
+    @keyframes slideIn {
+      from { opacity:0; transform:translateY(12px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--amber), var(--red), var(--purple));
+    }
+
+    .product-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: .85rem;
+    }
+    .product-emoji { font-size: 38px; }
+    .product-title {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 21px;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    /* ── Price tags ── */
+    .price-tags {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .price-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 15px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .tag-price {
+      background: #fef3c7;
+      color: #92400e;
+      border: 2px solid #fcd34d;
+    }
+    .tag-discount {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 2px solid #fca5a5;
+      font-size: 16px;
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, #fde68a, transparent);
+      margin: .85rem 0;
+      border-radius: 2px;
+    }
+
+    /* ── Questions ── */
+    .q-label {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .q-num {
+      background: var(--purple);
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .input-row input {
+      width: 140px;
+      font-size: 17px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      border-radius: 12px;
+      border: 2.5px solid #fcd34d;
+      padding: 8px 13px;
+      background: #fffbeb;
+      transition: border-color .15s, box-shadow .15s;
+      -moz-appearance: textfield;
+    }
+    .input-row input::-webkit-outer-spin-button,
+    .input-row input::-webkit-inner-spin-button { -webkit-appearance: none; }
+    .input-row input:focus {
+      outline: none;
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(245,158,11,.18);
+      background: #fff;
+    }
+    .input-row input:disabled {
+      background: #f3f4f6;
+      border-color: #e5e7eb;
+      color: #6b7280;
+    }
+    .euro {
+      font-size: 18px;
+      font-weight: 900;
+      color: #92400e;
+    }
+
+    /* ── Feedback ── */
+    .feedback {
+      font-size: 13px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      display: none;
+      line-height: 1.5;
+      animation: popIn .25s ease;
+    }
+    @keyframes popIn {
+      from { transform:scale(.95); opacity:0; }
+      to   { transform:scale(1);   opacity:1; }
+    }
+    .feedback.correct {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1.5px solid #6ee7b7;
+      display: block;
+    }
+    .feedback.wrong {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1.5px solid #fca5a5;
+      display: block;
+    }
+
+    /* ── Buttons ── */
+    .check-btn {
+      margin-top: 1rem;
+      font-size: 15px;
+      padding: 10px 26px;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--amber), #f97316);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-weight: 900;
+      font-family: 'Nunito', sans-serif;
+      letter-spacing: .3px;
+      transition: transform .12s, box-shadow .12s;
+      box-shadow: 0 3px 12px rgba(245,158,11,.35);
+    }
+    .check-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 18px rgba(245,158,11,.4);
+    }
+    .check-btn:active { transform: translateY(0); }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      gap: 10px;
+    }
+    .nav button {
+      font-size: 14px;
+      cursor: pointer;
+      padding: 9px 20px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      border-radius: 12px;
+      transition: transform .12s, box-shadow .12s;
+    }
+    .nav button:disabled { opacity: .35; pointer-events: none; }
+    .next-btn {
+      background: linear-gradient(135deg, var(--purple), #9333ea);
+      color: #fff;
+      border: none;
+      box-shadow: 0 3px 12px rgba(124,58,237,.3);
+    }
+    .next-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 18px rgba(124,58,237,.4); }
+    .prev-btn {
+      background: #fff;
+      color: var(--purple);
+      border: 2px solid var(--purple);
+    }
+    .prev-btn:hover { background: #f5f3ff; }
+
+    /* ── Score ── */
+    .score-card {
+      text-align: center;
+      padding: 1.5rem .5rem;
+      animation: slideIn .4s ease;
+    }
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber), var(--red), var(--purple));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      box-shadow: 0 6px 28px rgba(239,68,68,.3);
+    }
+    .score-num {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 40px;
+      color: #fff;
+      line-height: 1;
+    }
+    .score-total { font-size: 14px; color: rgba(255,255,255,.85); font-weight: 700; }
+    .score-msg {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: .4rem;
+    }
+    .score-pct { font-size: 14px; color: #6b7280; margin-bottom: 1.2rem; font-weight: 700; }
+    .score-detail {
+      text-align: left;
+      margin-bottom: 1.5rem;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #fde68a;
+    }
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .score-row:nth-child(odd)  { background: #fffbeb; }
+    .score-row:nth-child(even) { background: #fff7ed; }
+    .score-row-name { display: flex; align-items: center; gap: 7px; }
+    .score-badges { display: flex; gap: 6px; flex-shrink: 0; }
+    .badge {
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .badge.ok  { background: var(--green-bg); color: var(--green); }
+    .badge.nok { background: var(--red-bg); color: var(--red-text); }
+
+    .retry-btn {
+      cursor: pointer;
+      font-size: 15px;
+      padding: 11px 32px;
+      background: linear-gradient(135deg, var(--purple), #9333ea);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-weight: 900;
+      font-family: 'Nunito', sans-serif;
+      box-shadow: 0 4px 16px rgba(124,58,237,.3);
+      transition: transform .12s, box-shadow .12s;
+    }
+    .retry-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(124,58,237,.4); }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .banner-title { font-size: 18px; }
+      .banner-logo  { width: 50px; height: 50px; }
+      .product-title { font-size: 17px; }
+      .product-emoji { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- Banner -->
+  <header class="banner">
+    <img class="banner-logo" src="logo-labo-des-savoirs.png" alt="Logo Le Labo des Savoirs" onerror="this.style.display='none'">
+    <div class="banner-text">
+      <div class="banner-title">Les Bonnes Affaires du Labo</div>
+      <div class="banner-sub">Calcule la remise et le nouveau prix de chaque produit</div>
+    </div>
+  </header>
+
+  <!-- Quiz -->
+  <div class="store-bg">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar" style="width:0%"></div>
+    </div>
+    <div class="step-indicator" id="stepIndicator">Produit 1 / 10</div>
+    <div id="quizContent"></div>
+  </div>
+
+</div>
+
+<script>
+const products = [
+  { name: "Casque audio",                     emoji: "🎧", price: 349,  discount: 25 },
+  { name: "Vélo électrique",                  emoji: "🚲", price: 1290, discount: 35 },
+  { name: "Console de jeux",                  emoji: "🎮", price: 499,  discount: 15 },
+  { name: "Guitare",                           emoji: "🎸", price: 256,  discount: 40 },
+  { name: "2 places finale Coupe du Monde",   emoji: "⚽", price: 465,  discount: 35 },
+  { name: "Maillot équipe de France",         emoji: "👕", price: 99,   discount: 15 },
+  { name: "Basket Air Jordan",                emoji: "👟", price: 148,  discount: 22 },
+  { name: "Trottinette électrique",           emoji: "🛴", price: 890,  discount: 30 },
+  { name: "Montre",                           emoji: "⌚", price: 248,  discount: 15 },
+  { name: "Cadeau maître adoré",              emoji: "🎁", price: 128,  discount: 24 },
+];
+
+let current = 0;
+let scores  = new Array(products.length).fill(null);
+let checked = new Array(products.length).fill(false);
+
+function r2(n) { return Math.round(n * 100) / 100; }
+
+function render() {
+  const total = products.length;
+  if (current >= total) { renderScore(); return; }
+
+  const p        = products[current];
+  const remise   = r2(p.price * p.discount / 100);
+  const newPrice = r2(p.price - remise);
+  const done     = checked[current];
+  const s        = scores[current];
+
+  document.getElementById('progressBar').style.width = (current / total * 100) + '%';
+  document.getElementById('stepIndicator').textContent = 'Produit ' + (current + 1) + ' / ' + total;
+
+  const remiseVal = done ? (s?.remiseVal ?? '') : '';
+  const priceVal  = done ? (s?.priceVal  ?? '') : '';
+
+  const fbRemise = done
+    ? (s?.remiseOk
+        ? `✅ Bravo ! ${p.price} × ${p.discount} ÷ 100 = <strong>${remise} €</strong>`
+        : `❌ La bonne réponse est <strong>${remise} €</strong> (${p.price} × ${p.discount} ÷ 100)`)
+    : '';
+  const fbPrice = done
+    ? (s?.priceOk
+        ? `✅ Bravo ! ${p.price} − ${remise} = <strong>${newPrice} €</strong>`
+        : `❌ La bonne réponse est <strong>${newPrice} €</strong> (${p.price} − ${remise})`)
+    : '';
+
+  document.getElementById('quizContent').innerHTML = `
+    <div class="product-card">
+      <div class="product-header">
+        <span class="product-emoji">${p.emoji}</span>
+        <span class="product-title">${p.name}</span>
+      </div>
+      <div class="price-tags">
+        <span class="price-tag tag-price">🏷️ Prix : ${p.price.toLocaleString('fr-FR')} €</span>
+        <span class="price-tag tag-discount">🔥 −${p.discount} %</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="q-label"><span class="q-num">1</span> Quel est le montant de la remise ?</div>
+      <div class="input-row">
+        <input type="number" id="remiseInput" placeholder="0" min="0" step="0.01"
+          ${done ? 'disabled' : ''} value="${remiseVal}">
+        <span class="euro">€</span>
+      </div>
+      <div id="feedbackRemise" class="feedback ${done ? (s?.remiseOk ? 'correct' : 'wrong') : ''}">${fbRemise}</div>
+
+      <div class="divider"></div>
+
+      <div class="q-label"><span class="q-num">2</span> Quel est le nouveau prix après réduction ?</div>
+      <div class="input-row">
+        <input type="number" id="priceInput" placeholder="0" min="0" step="0.01"
+          ${done ? 'disabled' : ''} value="${priceVal}">
+        <span class="euro">€</span>
+      </div>
+      <div id="feedbackPrice" class="feedback ${done ? (s?.priceOk ? 'correct' : 'wrong') : ''}">${fbPrice}</div>
+
+      ${!done ? `<button class="check-btn" onclick="checkAnswers()">✔ Vérifier mes réponses</button>` : ''}
+    </div>
+
+    <div class="nav">
+      <button class="prev-btn" onclick="prev()" ${current === 0 ? 'disabled' : ''}>← Précédent</button>
+      ${done
+        ? `<button class="next-btn" onclick="next()">
+            ${current < total - 1 ? 'Suivant →' : 'Voir les résultats 🏆'}
+           </button>`
+        : ''}
+    </div>
+  `;
+
+  if (!done) {
+    const ri = document.getElementById('remiseInput');
+    const pi = document.getElementById('priceInput');
+    if (ri) ri.addEventListener('keydown', e => { if (e.key === 'Enter') checkAnswers(); });
+    if (pi) pi.addEventListener('keydown', e => { if (e.key === 'Enter') checkAnswers(); });
+  }
+}
+
+function checkAnswers() {
+  const p        = products[current];
+  const remise   = r2(p.price * p.discount / 100);
+  const newPrice = r2(p.price - remise);
+  const rv = parseFloat(document.getElementById('remiseInput').value);
+  const pv = parseFloat(document.getElementById('priceInput').value);
+  scores[current]  = {
+    remiseOk: !isNaN(rv) && Math.abs(rv - remise)   < 0.15,
+    priceOk:  !isNaN(pv) && Math.abs(pv - newPrice) < 0.15,
+    remiseVal: rv,
+    priceVal:  pv,
+  };
+  checked[current] = true;
+  render();
+}
+
+function next() { if (current < products.length) { current++; render(); } }
+function prev() { if (current > 0) { current--; render(); } }
+
+function renderScore() {
+  document.getElementById('progressBar').style.width = '100%';
+  document.getElementById('stepIndicator').textContent = 'Résultats 🎉';
+
+  let got = 0, total = 0, rows = '';
+  scores.forEach((s, i) => {
+    if (!s) return;
+    const p = products[i];
+    if (s.remiseOk) got++; if (s.priceOk) got++; total += 2;
+    rows += `
+      <div class="score-row">
+        <span class="score-row-name">${p.emoji} ${p.name}</span>
+        <span class="score-badges">
+          <span class="badge ${s.remiseOk ? 'ok' : 'nok'}">${s.remiseOk ? '✅' : '❌'} Remise</span>
+          <span class="badge ${s.priceOk  ? 'ok' : 'nok'}">${s.priceOk  ? '✅' : '❌'} Prix</span>
+        </span>
+      </div>`;
+  });
+
+  const pct = total > 0 ? Math.round(got / total * 100) : 0;
+  const msg = pct === 100 ? "Parfait, champion·ne ! 🏆"
+            : pct >= 70   ? "Très bien, continue ! 💪"
+            : pct >= 40   ? "Bon travail, encore un peu ! 📚"
+            :               "Entraîne-toi encore ! 🧪";
+
+  document.getElementById('quizContent').innerHTML = `
+    <div class="score-card">
+      <div class="score-circle">
+        <div class="score-num">${got}</div>
+        <div class="score-total">/ ${total}</div>
+      </div>
+      <div class="score-msg">${msg}</div>
+      <div class="score-pct">${pct} % de bonnes réponses</div>
+      <div class="score-detail">${rows}</div>
+      <button class="retry-btn" onclick="restart()">🔄 Recommencer</button>
+    </div>
+  `;
+}
+
+function restart() {
+  current = 0;
+  scores  = new Array(products.length).fill(null);
+  checked = new Array(products.length).fill(false);
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
